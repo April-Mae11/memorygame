@@ -1,0 +1,134 @@
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.wrapper {
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  padding: 40px 30px;
+  width: 90%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h1 {
+  color: #2b2d42;
+  margin-bottom: 5px;
+  font-size: 2rem;
+}
+
+.status {
+  font-size: 1rem;
+  margin-bottom: 25px;
+  color: #555;
+  text-align: center;  
+  width: 100%;         
+}
+
+
+.game-container {
+  display: grid;
+  grid-template-columns: repeat(4, 100px); 
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.card {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  background: #4a90e2;
+  border-radius: 12px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease, background 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card.flipped {
+  background: #fff;
+  transform: rotateY(180deg);
+}
+
+.card.matched {
+  background: #4caf50;
+  cursor: default;
+}
+
+.card span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotateY(180deg);
+  font-size: 2rem;
+  display: none;
+}
+
+.card.flipped span,
+.card.matched span {
+  display: block;
+}
+
+#restart {
+  background: #4a90e2;
+  color: #fff;
+  border: none;
+  padding: 14px 35px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s;
+  display: block;
+  margin: 0 auto; 
+}
+
+#restart:hover {
+  background: #357abd;
+  transform: scale(1.05);
+}
+
+footer {
+  margin-top: 10px;
+  color: #777;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+footer strong {
+  color: #4a90e2;
+}
+
+@media (max-width: 600px) {
+  .wrapper {
+    padding: 25px 20px;
+  }
+
+  .game-container {
+    grid-template-columns: repeat(3, 90px);
+    gap: 12px;
+  }
+
+  .card {
+    width: 90px;
+    height: 90px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+}
